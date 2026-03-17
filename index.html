@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A1 詞彙拔河大賽 - 繁體中文練習</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; overflow: hidden; }
+        .rope-container { transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .rope-texture {
+            background: repeating-linear-gradient(
+                45deg,
+                #8B4513,
+                #8B4513 20px,
+                #A0522D 20px,
+                #A0522D 40px
+            );
+        }
+        .fade-enter-active, .fade-leave-active { transition: opacity 0.3s; }
+        .fade-enter-from, .fade-leave-to { opacity: 0; }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+<div id="app" class="h-screen flex flex-col">
+    <header class="bg-white border-b-2 p-4 flex justify-between items-center shadow-sm">
+        <div class="flex items-center gap-6">
+            <div :class="['px-6 py-2 rounded-xl border-4 transition-all', currentTurn === 'red' ? 'bg-red-500 text-white border-red-200 scale-110 shadow-lg' : 'bg-red-50 text-red-300 border-transparent']">
+                <p class="text-xs uppercase font-bold">Team Red</p>
+                <p class="text-2xl font-black">紅隊: {{ scores.red }}</p>
+            </div>
+            <div class="text-4xl font-black text-slate-300">VS</div>
+            <div :class="['px-6 py-2 rounded-xl border-4 transition-all', currentTurn === 'blue' ? 'bg-blue-500 text-white border-blue-200 scale-110 shadow-lg' : 'bg-blue-50 text-blue-300 border-transparent']">
+                <p class="text-xs uppercase font-bold">Team Blue</p>
+                <p class="text-2xl font-black">藍隊: {{ scores.blue }}</p>
+            </div>
+        </div>
+
+        <div class="text-center bg-slate-800 text-white px-8 py-2 rounded-2xl">
+            <p class="text-xs opacity-70">REMAINING TIME</p>
+            <p class="text-4xl font-mono font-bold" :class="{'text-yellow-400': timeLeft <= 10}">{{ timeLeft }}s</p>
+        </div>
+    </header>
+
+    <div class="h-32 bg-slate-200 relative flex items-center justify
